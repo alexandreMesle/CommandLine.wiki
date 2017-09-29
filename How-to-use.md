@@ -15,7 +15,8 @@ In the following example, we show how to create a menu, and how to include an op
 // Creates a menu with the title Hello
 Menu helloMenu = new Menu("Hello Menu");
 		
-// Creates an option with the title "Say Hello", the shorcut to select it is "h"
+// Creates an option with the title "Say Hello"
+// the shorcut to select it is "h"
 Option sayHelloOption = new Option("Say Hello", "h");
 		
 // Adds the option sayHello to the menu.
@@ -28,7 +29,8 @@ helloMenu.addQuit("q");
 Action sayHelloAction = new Action()
 {
 			
-	// optionSelected() is triggered each time the "sayHello" option is selected.
+	// optionSelected() is triggered each time 
+	// the "sayHello" option is selected.
 	@Override
 	public void optionSelected()
 	{
