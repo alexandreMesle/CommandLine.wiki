@@ -1,4 +1,6 @@
-I advise you to read the following quick start. After that, feel free to look at the javadoc.
+I advise you to read the following quick start. Each example given below is also available in the package commandLineMenus.example.
+
+After that, feel free to look at the javadoc.
 
 # Quick start
 
@@ -12,20 +14,20 @@ In the following example, we show how to create a menu, and how to include an op
 ```
 // Creates a menu with the title Hello
 Menu helloMenu = new Menu("Hello Menu");
-
+		
 // Creates an option with the title "Say Hello", the shorcut to select it is "h"
 Option sayHelloOption = new Option("Say Hello", "h");
-
+		
 // Adds the option sayHello to the menu.
 helloMenu.add(sayHelloOption);
-
+		
 // Adds the option allowing to close the menu.
 helloMenu.addQuit("q");
-
+		
 // Creates an action that will be binded to the sayHello option. 
 Action sayHelloAction = new Action()
 {
-	
+			
 	// optionSelected() is triggered each time the "sayHello" option is selected.
 	@Override
 	public void optionSelected()
@@ -33,7 +35,7 @@ Action sayHelloAction = new Action()
 		System.out.println("Hello!");
 	}
 };
-
+		
 // Binds sayHelloAction to the option sayHelloOption 
 sayHelloOption.setAction(sayHelloAction);
 
@@ -41,7 +43,7 @@ sayHelloOption.setAction(sayHelloAction);
 helloMenu.start();
 
 // Must be printed once the menu has been left.
-System.out.println("Good bye!");
+System.out.println("Good bye!");	
 ```
   
 The previous code displays the following menu.
@@ -214,6 +216,8 @@ And achtung ! In java.util.List indexes start from 0, but in order not to confus
 
 ## Code organisation
 
+I is advised to organise the code in functions so that each menu, option and action is in a separate function.
+Use the return values of the functions to retrieve them.
 
 ```
 static Menu getMenuPrincipal()
