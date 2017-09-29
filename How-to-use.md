@@ -489,5 +489,5 @@ public class ListOptions
 	} 
 }
 ```
- 
- 
+
+You will find for each example an implementation using lambda expression in the package commandLineMenus.examples.lambda.  
