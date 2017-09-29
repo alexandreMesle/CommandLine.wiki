@@ -64,9 +64,7 @@ You can notice that selecting the option "Say Hello" automatically triggers the 
 
 ## Nesting menus
 
-Since `Menu` inherits `Option`, it is possible to nest a menu A inside a menu B. Then A will appear as a sub-menu of B.
-The user will have the possibility to select A as if it was an option of the menu B, and the action associated with 
-this selection will automatically be the opening of A.   
+Since `Menu` inherits `Option`, it is possible to nest a menu A inside a menu B. Then A will appear as a sub-menu of B. The user will have the possibility to select A as if it was an option of the menu B, and the action associated with this selection will automatically be the opening of A.   
 
 ```
 // Creates the root menu of the application
@@ -80,8 +78,8 @@ Menu sayHelloMenu = new Menu("Say Hello Sub-Menu", "Hello", "h");
 rootMenu.add(calculatorOption);
 
 // Adds the sub-menu sayHelloMenu to the rootMenu
-// Please notice that since Menu extends Option
-// Polymorphism allows us to pass the Menu sayHelloMenu where an Option was expected.
+// Please notice that since Menu extends Option, polymorphism allows us to pass 
+// the Menu sayHelloMenu where an Option was expected.
 rootMenu.add(sayHelloMenu);
 
 // Adds the quit option
@@ -112,8 +110,8 @@ sayHelloMenu.add(
 // Adds an option to go back to the rootMenu
 sayHelloMenu.addBack("r");
 
-// Once an option has been selected in sayHelloMenu, and the associated action is done, 
-// we will automatically go back to the rootMenu. 
+// Once an option has been selected in sayHelloMenu, and the associated action 
+// is done, we will automatically go back to the rootMenu. 
 sayHelloMenu.setAutoBack(true);
 
 rootMenu.start();
@@ -183,7 +181,8 @@ people.add("Gisèle");
 List<String> menu = new List<String>("People list", 
 	new ListData<String>()		
 	{
-		// Returns the data needed to refresh the list each time it is displayed. 
+		// Returns the data needed to refresh the list 
+		// each time it is displayed. 
 		public java.util.List<String> getList()
 		{
 			return people;
@@ -194,7 +193,8 @@ List<String> menu = new List<String>("People list",
 		// Triggered each time an item is selected
 		public void itemSelected(int index, String someone)
 		{
-			System.out.println("You have selected " + someone + ", who has the index " + index);
+			System.out.println("You have selected " + someone 
+					+ ", who has the index " + index);
 		}
 	});
 menu.addQuit("q");
@@ -218,121 +218,276 @@ And achtung ! In java.util.List indexes start from 0, but in order not to confus
 
 ## Code organisation
 
-I is advised to organise the code in functions so that each menu, option and action is in a separate function.
+It is advised to organise the code in functions so that each menu, option and action is in a separate function.
 Use the return values of the functions to retrieve them.
 
 ```
-static Menu getMenuPrincipal()
+// Returns the root menu
+static Menu getMainMenu()
 {
-	Menu menuPrincipal = new Menu("Menu Principal");
-	menuPrincipal.ajoute(getOptionCalculatrice());
-	menuPrincipal.ajouteQuitter("q");
-	return menuPrincipal;
+	Menu mainMenu = new Menu("Main Menu");
+	
+	// Adds a submenu or an option is then done 
+	// with a method call
+	mainMenu.add(getCalculatorOption());
+	mainMenu.add(getSayHelloMenu());
+	mainMenu.addQuit("q");
+	return mainMenu;
 }
 
-static Option getOptionCalculatrice()
+// Returns the calculator option
+static Option getCalculatorOption()
 {
-	Option calculatrice = new Option("Calculatrice", "c", getActionCalculatrice());
-	return calculatrice;
+	Option calculator = new Option("Calculator", "c", 
+			getCalculatorAction());
+	return calculator;
 }
 
-static Action getActionCalculatrice()
+// It is advised to write each action in a separate method
+static Action getCalculatorAction()
 {
 	return new Action()
 	{
-		public void optionSelectionnee()
+		public void optionSelected()
 		{
-			int a = utilitaires.EntreesSorties.getInt("Saisissez la première opérande : "),
-				b = utilitaires.EntreesSorties.getInt("Saisissez la deuxième opérande : ");
+			int a = InOut.getInt("Input the first operand : "),
+					b = InOut.getInt("Input the second operand : ");
 			System.out.println("" + a + " + " + b + " = " + (a+b));
 		}
 	};
 }
-	
-static Action getActionDireBonjour()
+
+static Action getSayHelloAction()
 {
 	return new Action()
 	{
-		public void optionSelectionnee()
+		public void optionSelected()
 		{
-			System.out.println("Bonjour !");
+			System.out.println("Hello!");
 		}
 	};
 }
 
-static Option getOptionDireBonjour()
+static Option getSayHelloOption()
 {
-	return new Option("Dire bonjour", "b", getActionDireBonjour());
+	return new Option("Say Hello", "h", getSayHelloAction());
 }
-	
-static Menu getMenuDireBonjour()
+
+// It is also advised to create each menu in a separated method
+static Menu getSayHelloMenu()
 {
-	Menu direBonjour = new Menu("Menu bonjour", "bonjour", "b");
-	direBonjour.ajoute(getOptionDireBonjour());
-	direBonjour.ajouteRevenir("r");;
-	direBonjour.setRetourAuto(true);
-	return direBonjour;
+	Menu sayHelloMenu = new Menu("Say Hello Menu", "Hello", "h");
+	sayHelloMenu.add(getSayHelloOption());
+	sayHelloMenu.addBack("r");;
+	sayHelloMenu.setAutoBack(true);
+	return sayHelloMenu;
 }
-	
+
 public static void main(String[] args)
 {
-	Menu menu = getMenuPrincipal();
+	Menu menu = getMainMenu();
 	menu.start();
 }
 ```
+The code above is the same than in te section "Nesting Menus".
 
-## Nesting options in lists
+## Nesting submenus in lists
 
-Vous avez aussi la possibilité d'inclure des options dans des listes.
+Instead of binding a ListAction to a list, you can bind a ListOption and then nest submenus into this list.
 
 ```
-public static void main(String[] args)
+public class ListOptions
 {
-	List<String> personnes = new ArrayList<>();
-	personnes.add("Ginette");
-	personnes.add("Marcel");
-	personnes.add("Gisèle");
-	Liste<String> liste = getListePersonne(personnes);
-	liste.start();
-} 
-// Retourne La liste à afficher
-private static Liste<String> getListePersonne(final List<String> personnes)
-{
-	Liste<String> liste = new Liste<>("Choisissez une personne pour l'afficher", 
-		getActionListePersonnes(personnes));
-	return liste;
-}
-
-private static ActionListe<String> getActionListePersonnes(final List<String> personnes)
-{
-	return new ActionListe<String>()
+	// If you have to manipulate data, use a private non static field.
+	java.util.List<String> people ;
+	
+	ListOptions(java.util.List<String> people)
 	{
-		// Retourne les éléments affichés dans le menu.
-		public List<String> getListe()
+		this.people = people;
+		List<String> list = getPeopleList();
+		list.start();
+	}
+	
+		// Returns the list to print
+	private List<String> getPeopleList()
+	{
+		List<String> liste = new List<>("Select someone",
+				getListDataPersonnes(),
+				getOptionListePersonnes());
+		liste.setAutoBack(false);
+		liste.addQuit("q");
+		return liste;
+	}
+	
+	private ListData<String> getListDataPersonnes()
+	{
+		return new ListData<String>()
 		{
-			return personnes;
-		}
-
-		// Vide, car on souhaite créer manuellement chaque option.
-		public void elementSelectionne(int indice, String element){}
-
-		// Retourne l'option associée à element.
-		public Option getOption(final String personne)
-		{
-			// Crée une option, le raccourci est laissé null car il sera écrasé par l'indice
-			return new Option("Afficher " + personne, null, new Action()
+			@Override
+			public java.util.List<String> getList()
 			{
-				// Action exécutée si l'option est sélectionnée.
-				public void optionSelectionnee()
-				{
-					System.out.println("Affichage de " + personne);
-				}
-			});
-		}
-	};
+				return people;
+			}
+		};
+	}
+	
+	private ListOption<String> getOptionListePersonnes()
+	{
+		return new ListOption<String>()
+		{
+			// Each person will become an option
+			// The following method returns the option 
+			// associated with each one. 
+			public Option getOption(String someone)
+			{
+				return getPersonneMenu(someone);
+			}
+		};
+	}
+	
+	// Creates an sub-menu for someone. 
+	private Option getPersonneMenu(final String someone)
+	{
+		Menu someoneMenu = new Menu(someone);
+		someoneMenu.add(getDisplaySomeoneOption(someone));
+		someoneMenu.add(getDeleteSomeoneOption(someone));
+		someoneMenu.setAutoBack(true);
+		return someoneMenu;
+	}
+	
+	// Returns the option to display someone
+	private Option getDisplaySomeoneOption(String someone)
+	{
+		return new Option("show", "s", new Action()
+		{
+			@Override
+			public void optionSelected()
+			{
+				System.out.println("You must give the man a name : " + someone + ".");
+			}
+		});
+	}
+	
+	// Returns the option to delete someone
+	private Option getDeleteSomeoneOption(String someone)
+	{
+		return new Option("delete", "d", new Action()
+		{
+			@Override
+			public void optionSelected()
+			{
+				people.remove(someone);
+				System.out.println(someone + " has been deleted.");
+				System.out.println(people);
+			}
+		});
+	}
+
+	// Do not use the main to create the menus, always create
+	// into functions.
+	public static void main(String[] args)
+	{
+		java.util.List<String> people = new ArrayList<>();
+		people.add("Ginette");
+		people.add("Marcel");
+		people.add("Gisèle");
+		new ListOptions(people);
+	} 
 }
 ```
+
+Here is an example of how these menus behave :
+
+```
+Select someone
+
+1 : Ginette
+2 : Marcel
+3 : Gisèle
+q : Exit
+
+Select an option : 
+2
+
+---------------------------
+
+Marcel
+
+s : show
+d : delete
+
+Select an option : 
+d
+Marcel has been deleted.
+[Ginette, Gisèle]
+
+---------------------------
+
+Select someone
+
+1 : Ginette
+2 : Gisèle
+q : Exit
+
+Select an option : 
+```
+
+Please notice that the people list can change between two displays. 
 
 ## Lambda expressions
 
-It is strongly advised to use lambda expressions. 
+Since tne code can be very hard to read because of the aonymous functions, it is strongly advised to use lambda expressions. For instance, the first example can be rewritten 
+
+```
+Menu menu = new Menu("Menu bonjour");
+Option direBonjour = new Option("Dire Bonjour", "b");
+menu.add(direBonjour);
+menu.addQuit("q");
+direBonjour.setAction( () -> System.out.println("Bonjour !") );
+menu.start();
+```
+
+This code is the same but `direBonjour.setAction( () -> System.out.println("Bonjour !") );` binds the action `System.out.println("Bonjour !")` to the option `direBonjour`.
+
+The ListOptions example really diserves to be rewritten :
+
+```
+public class ListOptions
+{
+	java.util.List<String> people;
+	
+	public ListOptions(java.util.List<String> people)
+	{
+		this.people = people;
+		List<String> list = getPeopleList(people);
+		list.start();
+	}
+	
+	private List<String> getPeopleList(final java.util.List<String> people)
+	{
+		List<String> liste = new List<>("Select someone to display his name",
+				() -> people, 
+				getListOptionPersonne()
+				);
+		liste.setAutoBack(false);
+		liste.addQuit("q");
+		return liste;
+	}
+	
+	private ListOption<String> getListOptionPersonne()
+	{
+		return (String personne) -> new Option("Display " + personne, null, () -> System.out.println(personne));
+	}
+	
+	public static void main(String[] args)
+	{
+		java.util.List<String> people = new ArrayList<>();
+		people.add("Ginette");
+		people.add("Marcel");
+		people.add("Gisèle");
+		new ListOptions(people);
+	} 
+}
+```
+ 
+ 
