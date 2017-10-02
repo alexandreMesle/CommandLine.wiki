@@ -299,7 +299,7 @@ Instead of binding a ListAction to a list, you can bind a ListOption and then ne
 public class ListOptions
 {
 	// If you have to manipulate data, use a private non static field.
-	java.util.List<String> people ;
+	private java.util.List<String> people ;
 	
 	ListOptions(java.util.List<String> people)
 	{
