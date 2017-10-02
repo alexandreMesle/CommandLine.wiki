@@ -1,0 +1,13 @@
+# Why these tests ?
+
+Testing an application wih a lot of input/output operation can be very long,
+correcting bugs, too. The best way to both remove bugs and avoid regression
+is to unit test the application.
+
+## Mocking the menus
+
+The input-output operations are mocked by a class that contains list of values
+to input, and stores all the outputs.
+
+## A sample test
+

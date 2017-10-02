@@ -1,6 +1,6 @@
-I advise you to read the following quick start. Each example given below is also available in the package commandLineMenus.example.
+I advise you to read the following quick start. Each example given below is also available in the package commandLineMenus.examples.
 
-After that, feel free to look at the javadoc.
+Then, feel free to look at the javadoc.
 
 # Quick start
 
