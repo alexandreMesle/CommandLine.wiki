@@ -308,7 +308,7 @@ public class ListOptions
 		list.start();
 	}
 	
-		// Returns the list to print
+	// Returns the list to print
 	private List<String> getPeopleList()
 	{
 		List<String> liste = new List<>("Select someone",
