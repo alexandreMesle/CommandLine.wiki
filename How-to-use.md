@@ -11,7 +11,7 @@ In each menu, the user chooses an option, the selection of an option triggers an
 
 In the following example, we show how to create a menu, and how to include an option in this menu.
  
-```
+```Java
 // Creates a menu with the title Hello
 Menu helloMenu = new Menu("Hello Menu");
 		
@@ -66,7 +66,7 @@ You can notice that selecting the option "Say Hello" automatically triggers the 
 
 Since `Menu` inherits `Option`, it is possible to nest a menu A inside a menu B. Then A will appear as a sub-menu of B. The user will have the possibility to select A as if it was an option of the menu B, and the action associated with this selection will automatically be the opening of A.   
 
-```
+```Java
 // Creates the root menu of the application
 Menu rootMenu = new Menu("Root Menu");
 
@@ -170,7 +170,7 @@ q
 
 One can also populate a menu with items from a list. It is then possible to display in a list items extracted from a database, and to ask the user to select one.
 
-```
+```Java
 // Creates a list containing "Ginette", "Marcel" et "Gisèle"
 final ArrayList<String> people = new ArrayList<>();
 people.add("Ginette");
@@ -221,7 +221,7 @@ And achtung ! In java.util.List indexes start from 0, but in order not to confus
 It is advised to organise the code in functions so that each menu, option and action is in a separate function.
 Use the return values of the functions to retrieve them.
 
-```
+```Java
 // Returns the root menu
 static Menu getMainMenu()
 {
@@ -295,7 +295,7 @@ The code above is the same than in te section "Nesting Menus".
 
 Instead of binding a ListAction to a list, you can bind a ListOption and then nest submenus into this list.
 
-```
+```Java
 public class ListOptions
 {
 	// If you have to manipulate data, use a private non static field.
@@ -398,7 +398,7 @@ public class ListOptions
 
 Here is an example of how these menus behave :
 
-```
+```Java
 Select someone
 
 1 : Ginette
@@ -438,7 +438,7 @@ Please notice that the people list can change between two displays.
 
 Since tne code can be very hard to read because of the aonymous functions, it is strongly advised to use lambda expressions. For instance, the first example can be rewritten 
 
-```
+```Java
 Menu menu = new Menu("Menu bonjour");
 Option direBonjour = new Option("Dire Bonjour", "b");
 menu.add(direBonjour);
@@ -449,9 +449,9 @@ menu.start();
 
 This code is the same but `direBonjour.setAction( () -> System.out.println("Bonjour !") );` binds the action `System.out.println("Bonjour !")` to the option `direBonjour`.
 
-The ListOptions example really diserves to be rewritten :
+The `ListOptions` example was quite hard to read, and is worth being rewritten with lambda expressions :
 
-```
+```Java
 public class ListOptions
 {
 	java.util.List<String> people;
