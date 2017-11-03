@@ -126,8 +126,7 @@ c : Calculator
 h : Hello
 q : Exit
 
-Select an option : 
-c
+Select an option : c
 Input the first operand : 2
 Input the second operand : 3
 2 + 3 = 5
@@ -140,8 +139,7 @@ c : Calculator
 h : Hello
 q : Exit
 
-Select an option : 
-h
+Select an option : h
 
 ---------------------------
 
@@ -150,8 +148,7 @@ Say Hello Sub-Menu
 h : Say Hello
 r : Back
 
-Select an option : 
-h
+Select an option : h
 Hello!
 
 ---------------------------
@@ -162,8 +159,7 @@ c : Calculator
 h : Hello
 q : Exit
 
-Select an option : 
-q
+Select an option: q
 ```
 
 ## Lists
@@ -289,11 +285,11 @@ public static void main(String[] args)
 	menu.start();
 }
 ```
-The code above is the same than in te section "Nesting Menus".
+The code above is the same than in the section "Nesting Menus".
 
 ## Nesting submenus in lists
 
-Instead of binding a ListAction to a list, you can bind a ListOption and then nest submenus into this list.
+If you want to nest submenus in a list, you can use a ListOption.
 
 ```Java
 public class ListOptions
@@ -312,14 +308,14 @@ public class ListOptions
 	private List<String> getPeopleList()
 	{
 		List<String> liste = new List<>("Select someone",
-				getListDataPersonnes(),
-				getOptionListePersonnes());
+				getListDataPeople(),
+				getOptionListePeople());
 		liste.setAutoBack(false);
 		liste.addQuit("q");
 		return liste;
 	}
 	
-	private ListData<String> getListDataPersonnes()
+	private ListData<String> getListDataPeople()
 	{
 		return new ListData<String>()
 		{
@@ -331,7 +327,7 @@ public class ListOptions
 		};
 	}
 	
-	private ListOption<String> getOptionListePersonnes()
+	private ListOption<String> getOptionListePeople()
 	{
 		return new ListOption<String>()
 		{
@@ -340,13 +336,13 @@ public class ListOptions
 			// associated with each one. 
 			public Option getOption(String someone)
 			{
-				return getPersonneMenu(someone);
+				return getSomeoneMenu(someone);
 			}
 		};
 	}
 	
 	// Creates an sub-menu for someone. 
-	private Option getPersonneMenu(final String someone)
+	private Option getSomeoneMenu(final String someone)
 	{
 		Menu someoneMenu = new Menu(someone);
 		someoneMenu.add(getDisplaySomeoneOption(someone));
@@ -406,8 +402,7 @@ Select someone
 3 : Gisèle
 q : Exit
 
-Select an option : 
-2
+Select an option: 2
 
 ---------------------------
 
@@ -416,10 +411,8 @@ Marcel
 s : show
 d : delete
 
-Select an option : 
-d
+Select an option: d
 Marcel has been deleted.
-[Ginette, Gisèle]
 
 ---------------------------
 
@@ -436,7 +429,7 @@ Please notice that the people list can change between two displays.
 
 ## Lambda expressions
 
-Since tne code can be very hard to read because of the aonymous functions, it is strongly advised to use lambda expressions. For instance, the first example can be rewritten 
+Since the anoymous functions can make the code can be very hard, it is strongly advised to use lambda expressions. For instance, the first example can be rewritten 
 
 ```Java
 Menu menu = new Menu("Menu bonjour");
@@ -447,7 +440,7 @@ direBonjour.setAction( () -> System.out.println("Bonjour !") );
 menu.start();
 ```
 
-This code is the same but `direBonjour.setAction( () -> System.out.println("Bonjour !") );` binds the action `System.out.println("Bonjour !")` to the option `direBonjour`.
+`direBonjour.setAction( () -> System.out.println("Bonjour !") );` binds the action `System.out.println("Bonjour !")` to the option `direBonjour`.
 
 The `ListOptions` example was quite hard to read, and is worth being rewritten with lambda expressions :
 
@@ -467,16 +460,16 @@ public class ListOptions
 	{
 		List<String> liste = new List<>("Select someone to display his name",
 				() -> people, 
-				getListOptionPersonne()
+				getListOptionSomeone()
 				);
 		liste.setAutoBack(false);
 		liste.addQuit("q");
 		return liste;
 	}
 	
-	private ListOption<String> getListOptionPersonne()
+	private ListOption<String> getListOptionSomeone()
 	{
-		return (String personne) -> new Option("Display " + personne, null, () -> System.out.println(personne));
+		return (String someone) -> new Option("Display " + personne, null, () -> System.out.println(someone));
 	}
 	
 	public static void main(String[] args)
