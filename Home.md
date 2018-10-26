@@ -16,7 +16,4 @@ But it would be a very bad idea to provide a command-line front end for a standa
 
 ## How to learn
 
-Please read the Quickstart, than feel free to look at the javadoc and the examples.
-
-## Examples 
-
+Please read the [Quickstart](https://github.com/alexandreMesle/CommandLine/wiki/Quick-Start), than feel free to look at the [javadoc](https://alexandremesle.github.io/CommandLine/) and the [examples](https://github.com/alexandreMesle/CommandLine/tree/master/CommandLine/src/commandLineMenus/examples).
