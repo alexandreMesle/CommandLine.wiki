@@ -1,6 +1,6 @@
-I advise you to read the following quick start. Each example given below is also available in the package commandLineMenus.examples.
+I advise you to read the following quick start. Each example given below is also available in the package [commandLineMenus.examples](https://github.com/alexandreMesle/CommandLine/tree/master/CommandLine/src/commandLineMenus/examples).
 
-Then, feel free to look at the javadoc.
+Then, feel free to look at the [javadoc](https://alexandremesle.github.io/CommandLine/).
 
 # Quick start
 
@@ -164,7 +164,7 @@ Select an option: q
 
 ## Lists
 
-One can also populate a menu with items from a list. It is then possible to display in a list items extracted from a database, and to ask the user to select one.
+One can also populate a menu with items from a list. Then you can for instance display in a list items extracted from a database, and ask the user to select one.
 
 ```Java
 // Creates a list containing "Ginette", "Marcel" et "Gisèle"
@@ -429,7 +429,7 @@ Please notice that the people list can change between two displays.
 
 ## Lambda expressions
 
-Since the anoymous functions can make the code can be very hard, it is strongly advised to use lambda expressions. For instance, the first example can be rewritten 
+Since the anonymous functions can make the code very hard to read, it is strongly advised to use lambda expressions. For instance, the first example can be rewritten 
 
 ```Java
 Menu menu = new Menu("Menu bonjour");
@@ -483,4 +483,4 @@ public class ListOptions
 }
 ```
 
-You will find for each example an implementation using lambda expression in the package commandLineMenus.examples.lambda.  
+You will find for each example an implementation using lambda expression in the package [commandLineMenus.examples.lambda](https://github.com/alexandreMesle/CommandLine/tree/master/CommandLine/src/commandLineMenus/examples/lambda).  
